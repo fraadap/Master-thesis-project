@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossstim"
+version = "1.0.0"
+description = "Cross-stimulus generalization of EEG emotion decoders: an affective BCMI on the dataset of Daly et al. and a benchmark on FACED (MSc thesis)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Francesco D'Aprile" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# FACED benchmark (Kaggle notebooks with T4 GPUs).
+faced = [
+    "torch>=2.1",
+    "optuna>=3.4",
+    "pyarrow>=14",
+    "h5py>=3.9",
+    "openpyxl>=3.1",
+    "safetensors>=0.4",
+]
+# Affective BCMI on the dataset of Daly et al. (versions used for the thesis results in the comments).
+bcmi = [
+    "torch>=2.4",                 # 2.14.0
+    "braindecode==1.8.1",         # REVE, LaBraM and CBraMod classes as loaded by the encoding
+    "safetensors>=0.4",           # 0.8.0
+    "transformers==5.19.0",       # MERT-v1-95M, its code imported from file
+    "mne>=1.8",                   # 1.13.2
+    "mne-icalabel>=0.9",          # 0.9.0
+    "onnxruntime>=1.20",          # 1.30.0, backend of ICLabel
+    "python-picard>=0.8",         # 0.8.2
+    "neurokit2>=0.2.12",
+    "librosa>=0.10",              # 0.11.0
+    "soundfile>=0.12",            # 0.14.0
+    "mido>=1.3",                  # 1.3.3
+    "statsmodels>=0.14",          # 0.15.0
+    "optuna>=3.6",                # 5.0.0
+    "lightgbm>=4.3",              # 4.7.0
+    "xgboost>=2.0",               # 3.2.0
+    "catboost>=1.2",              # 1.2.10
+    "antropy>=0.2.3",
+    "PyWavelets>=1.5",            # 1.9.0
+    "pyarrow>=14",                # 26.0.0
+]
+# Piano transcription of the stimuli (Kong et al.), kept apart because it pins its own torch build.
+transcription = ["piano_transcription_inference==0.0.6", "torch"]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"crossstim.faced" = ["hpo_best/*.json"]
+"crossstim.faced.models.reve" = ["positions_faced.json", "LICENSE"]
+"crossstim.faced.models.cbramod" = ["LICENSE"]
+
+[tool.ruff]
+line-length = 150
+target-version = "py310"
+# third-party model code kept as released by its authors
+extend-exclude = ["src/crossstim/faced/models/cbramod", "src/crossstim/faced/models/reve"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E731", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

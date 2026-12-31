@@ -1,0 +1,142 @@
+# Data exclusions of the affective BCMI corpus, read by crossstim.bcmi.data.exclusions.
+#
+# Fields: id, dataset (calibration | training | test | *), unit (subject | run | trials | stimulus | channel | rule),
+# subject / session / run / max_onset_s / onsets_s / stimulus / channel as needed, scope (all | feeltrace |
+# feeltrace_slope | p | eeg | physio | physio_hr), reason, status (applied | proposed).
+# Scope "p" covers every analysis that uses the stimulus (music -> EEG, music -> rating, encoding, inversion).
+
+exclusions:
+  - id: cal-sub06-run1-no-music-code
+    dataset: calibration
+    unit: run
+    subject: sub-06
+    run: run1
+    scope: p
+    reason: "events.tsv has no music codes: the stimulus of its 18 trials cannot be identified"
+    status: applied
+
+  - id: cal-sub17-run2-onset0
+    dataset: calibration
+    unit: trials
+    subject: sub-17
+    run: run2
+    max_onset_s: 9.643
+    scope: all
+    reason: "12 VAtarg markers collapsed at onset 0 plus the first anomalous trial (9.643 s)"
+    status: applied
+
+  - id: cal-sub17-feeltrace-duplicate
+    dataset: calibration
+    unit: subject
+    subject: sub-17
+    scope: feeltrace
+    reason: "VA1 == VA2 sample by sample in all 5 runs: one FEELTRACE channel duplicates the other"
+    status: applied
+
+  - id: tr-wav-3-8_1-truncated
+    dataset: training
+    unit: stimulus
+    stimulus: 3-8_1.wav
+    scope: p
+    reason: "WAV truncated in the released dataset (17.83 s of 40)"
+    status: applied
+
+  - id: edf-tail-padding
+    dataset: "*"
+    unit: rule
+    scope: all
+    reason: "last EDF record partly filled with dig_max on all channels; trimmed by the readers"
+    status: applied
+
+  - id: rule-feeltrace-stuck-trial
+    dataset: "*"
+    unit: rule
+    scope: feeltrace_slope
+    reason: "trial with the cursor still (VA1 and VA2 unchanged) for more than 50% of its duration: excluded only from analyses of the slope of the rating"
+    status: applied
+
+  - id: rule-feeltrace-disengaged-run
+    dataset: "*"
+    unit: rule
+    scope: feeltrace
+    reason: "run whose standard deviation across trials of the segment means is below 0.2 on both axes: excluded from every FEELTRACE analysis (the only such runs belong to calibration sub-17, already excluded)"
+    status: applied
+
+  - id: sub-06-does-not-follow-music
+    dataset: "*"
+    unit: subject
+    subject: sub-06
+    scope: p
+    reason: "manipulation check failed on two independent indicators: no EEG response to the envelope of the music, and ratings that do not follow the category of the music (below the 10th percentile of the other participants)"
+    status: applied
+
+  - id: sub-19-does-not-follow-music
+    dataset: "*"
+    unit: subject
+    subject: sub-19
+    scope: p
+    reason: "manipulation check failed on two independent indicators: no EEG response to the envelope of the music, and ratings that do not follow the category of the music (below the 10th percentile of the other participants)"
+    status: applied
+
+  - id: cal-sub-07-run4-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-07
+    run: run4
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats: fewer than 90% plausible RR intervals (0.33-1.5 s) with both the NeuroKit2 and the Hamilton detector; only the heart rate is excluded"
+    status: applied
+
+  - id: cal-sub-07-run5-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-07
+    run: run5
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats (see cal-sub-07-run4-ecg-hr)"
+    status: applied
+
+  - id: cal-sub-11-run1-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-11
+    run: run1
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats (see cal-sub-07-run4-ecg-hr)"
+    status: applied
+
+  - id: cal-sub-11-run2-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-11
+    run: run2
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats (see cal-sub-07-run4-ecg-hr)"
+    status: applied
+
+  - id: cal-sub-11-run3-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-11
+    run: run3
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats (see cal-sub-07-run4-ecg-hr)"
+    status: applied
+
+  - id: cal-sub-11-run4-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-11
+    run: run4
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats (see cal-sub-07-run4-ecg-hr)"
+    status: applied
+
+  - id: cal-sub-11-run5-ecg-hr
+    dataset: calibration
+    unit: run
+    subject: sub-11
+    run: run5
+    scope: physio_hr
+    reason: "ECG with missed or doubled beats (see cal-sub-07-run4-ecg-hr)"
+    status: applied

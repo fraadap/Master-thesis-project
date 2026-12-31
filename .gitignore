@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data, derived files and model weights are never versioned
+data/
+work/
+weights/
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.parquet
+*.fif
+*.edf
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

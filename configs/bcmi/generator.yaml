@@ -1,0 +1,24 @@
+# Constants of the stimulus generator, read from its Max patch (ds002723/code/generator.mxf).
+# Used by crossstim.bcmi.music.twin.
+
+generator:
+  scales:                   # coll scales (alg/obj-68): 0 chromatic, 1 pentatonic (11 entries), 2 major, 3 harmonic minor
+    - [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    - [1, 1, 1, 3, 3, 6, 6, 8, 8, 10, 10]
+    - [0, 0, 2, 4, 4, 5, 5, 7, 7, 9, 9, 11]
+    - [0, 0, 2, 3, 3, 5, 5, 7, 8, 8, 8, 11]
+  tempo_slider: {size: 100, min: 1}      # obj-57 (main patch and alg), integers
+  stcleg_slider: {size: 21, min: 1}      # obj-51 (main patch and alg), integers
+  tempo_scale: 0.02                      # alg: * 0.02
+  time_base: 8                           # alg/obj-29 (loadbang): compensates the sequencer read at 8x speed
+  time_repeat: 14                        # alg: sel 1 -> 14 when repeat = 1
+  presets:                               # state = 3 (arousal - 1) + valence, the VAtarg coding
+    1: {label: LVLA, tempo: 300, stcleg: 12, mode: 0, key: 1, pitchrangemin: 0, pitchrangemax: 120, timbre: 42, hardness: 1.55, repeat: 0}
+    2: {label: NVLA, tempo: 501, stcleg: 20, mode: 3, key: 3, pitchrangemin: 12, pitchrangemax: 120, timbre: 20, hardness: 1.2, repeat: 0}
+    3: {label: HVLA, tempo: 500, stcleg: 20, mode: 1, key: 5, pitchrangemin: 12, pitchrangemax: 120, timbre: 20, hardness: 1.3, repeat: 0}
+    4: {label: LVNA, tempo: 160, stcleg: 12, mode: 4, key: -6, pitchrangemin: 0, pitchrangemax: 120, timbre: 40, hardness: 1.5, repeat: 0}
+    5: {label: NVNA, tempo: 361, stcleg: 20, mode: 1, key: 4, pitchrangemin: 12, pitchrangemax: 120, timbre: 20, hardness: 1.25, repeat: 0}
+    6: {label: HVNA, tempo: 181, stcleg: 12, mode: 2, key: 1, pitchrangemin: 0, pitchrangemax: 120, timbre: 42, hardness: 1.55, repeat: 0}
+    7: {label: LVHA, tempo: 20, stcleg: 5, mode: 0, key: -15, pitchrangemin: 0, pitchrangemax: 127, timbre: 99, hardness: 1.8, repeat: 0}
+    8: {label: NVHA, tempo: 17, stcleg: 4, mode: 1, key: 0, pitchrangemin: 0, pitchrangemax: 127, timbre: 75, hardness: 1.7, repeat: 0}
+    9: {label: HVHA, tempo: 15, stcleg: 2, mode: 2, key: 8, pitchrangemin: 0, pitchrangemax: 127, timbre: 50, hardness: 1.6, repeat: 1}
